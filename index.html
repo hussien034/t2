@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Slider with Overlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-pap2B+6z8u1yHn6rHEsR9kB8dXU7wF3c6I6g1BQfhe3FzZhqRzxR+jJymjC0Y+Tm1F3Qx8EV2ZC+Pnlfv6B8Hw==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+    <style>
+        .fade-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s, transform 1.5s ease-in-out;
+            transform: scale(1.05);
+            /* initial zoom */
+        }
+        
+        .fade-img.active {
+            opacity: 1;
+            transform: scale(1);
+            /* zoom in effect */
+        }
+    </style>
+</head>
+
+<body class="relative h-screen overflow-hidden">
+
+    <!-- Slider Images -->
+    <div id="slider" class="absolute  w-full h-full">
+        <img src="pexels-heyho-5997993.jpg" class="fade-img active" alt="Slide 1">
+        <img src="pexels-heyho-8143675.jpg" class="fade-img" alt="Slide 2">
+        <img src="pexels-pixabay-259588.jpg" class="fade-img" alt="Slide 3">
+
+        <!-- Black overlay -->
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+    </div>
+
+    <!-- Login Form Overlay -->
+    <div class="relative z-10 flex items-center justify-center h-full">
+        <form class="bg-white bg-opacity-90 backdrop-blur-md p-10 rounded-xl shadow-2xl w-96 text-center">
+
+            <!-- Icon -->
+            <div class="flex justify-center mb-6">
+                <i class="fas fa-building text-4xl text-blue-600"></i>
+            </div>
+
+            <h1 class="text-3xl font-bold mb-6 text-gray-800">Real Estate Login</h1>
+
+            <input type="text" placeholder="Username" class="w-full p-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <input type="password" placeholder="Password" class="w-full p-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition mb-4">Login</button>
+
+            <p class="text-gray-500 text-sm">Forgot your password? <a href="#" class="text-blue-600 hover:underline">Reset</a></p>
+        </form>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.fade-img');
+        let current = 0;
+
+        function nextSlide() {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        }
+
+        setInterval(nextSlide, 2000);
+    </script>
+</body>
+
+</html>
